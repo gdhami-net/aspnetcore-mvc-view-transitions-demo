@@ -1,0 +1,19 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<p><a class="back" asp-action="Index">All products</a></p>
+
+<article class="detail">
+    <img src="~/img/@Model.Image" alt="@Model.Name" width="640" height="480"
+         style="view-transition-name: product-@Model.Id" />
+    <div class="info">
+        <h1>@Model.Name</h1>
+        <p>@Model.Blurb</p>
+        <p class="price">@Model.Price.ToString("0.00") EUR</p>
+        <form asp-action="AddToBasket" asp-route-id="@Model.Id" method="post">
+            <button type="submit">Add to basket</button>
+        </form>
+    </div>
+</article>

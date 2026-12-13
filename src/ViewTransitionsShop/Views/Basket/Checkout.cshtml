@@ -1,0 +1,30 @@
+@model CheckoutForm
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+@section Head {
+    <style>
+        @@view-transition {
+            navigation: none;
+        }
+    </style>
+}
+
+<h1>Checkout</h1>
+
+<form asp-action="Checkout" method="post" class="checkout-form">
+    <label asp-for="Name"></label>
+    <input asp-for="Name" />
+    <span asp-validation-for="Name" class="error"></span>
+
+    <label asp-for="Email"></label>
+    <input asp-for="Email" />
+    <span asp-validation-for="Email" class="error"></span>
+
+    <label asp-for="Address"></label>
+    <input asp-for="Address" />
+    <span asp-validation-for="Address" class="error"></span>
+
+    <button type="submit">Place order</button>
+</form>

@@ -1,0 +1,32 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Products";
+    var featured = ViewData["Featured"] as Product;
+}
+
+<h1>Products</h1>
+<p class="basket">Basket: @ViewData["BasketCount"] item(s)</p>
+
+@if (featured is not null)
+{
+    <section class="featured">
+        <a asp-action="Details" asp-route-id="@featured.Id">
+            <img src="~/img/@featured.Image" alt="@featured.Name" width="240" height="180"
+                 style="view-transition-name: product-@featured.Id" />
+            <span>Featured: @featured.Name</span>
+        </a>
+    </section>
+}
+
+<ul class="grid">
+    @foreach (var p in Model)
+    {
+        <li class="card">
+            <a asp-action="Details" asp-route-id="@p.Id">
+                <img src="~/img/@p.Image" alt="@p.Name" width="240" height="180"
+                     style="view-transition-name: product-@p.Id" />
+                <span>@p.Name</span>
+            </a>
+        </li>
+    }
+</ul>
